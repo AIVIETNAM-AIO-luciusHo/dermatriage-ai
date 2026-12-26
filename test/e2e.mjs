@@ -1,0 +1,30 @@
+// Optional browser smoke test (not in `npm test`). Needs: npm i playwright (outside the repo) and CHROME_PATH=/path/to/chrome. Ollama makes the explain card appear.
+import { chromium } from 'playwright';
+import { spawn } from 'node:child_process';
+const srv = spawn('node', ['server.js'], { cwd: new URL('..', import.meta.url).pathname, env: { ...process.env, PORT: '8788' }, stdio: 'ignore' });
+await new Promise((r) => setTimeout(r, 1000));
+const b = await chromium.launch({ executablePath: process.env.CHROME_PATH, headless: true, args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] });
+const ctx = await b.newContext({ permissions: ['camera'] });
+const p = await ctx.newPage();
+const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('response', (r) => r.status() >= 400 && console.log('HTTP', r.status(), r.url())); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+await p.goto('http://localhost:8788/');
+const hidden = async (id) => p.$eval(`[data-id=${id}]`, (e) => e.hidden);
+console.log('followups hidden at start:', await hidden('duration'), await hidden('rebound'));
+await p.check('[name=exposure][value=yes]');
+console.log('followups visible after yes:', !(await hidden('duration')), !(await hidden('rebound')));
+await p.check('[name=duration][value="1to6"]'); await p.check('[name=rebound][value=yes]'); await p.check('[name=symptoms][value=redness]');
+await p.click('button[type=submit]');
+await p.waitForSelector('.card.RED');
+console.log('card:', (await p.textContent('#out .card')).slice(0, 80));
+await p.waitForSelector('#out .card:not(.RED)', { timeout: 40000 }).then(async () => console.log('explain card:', (await p.textContent('#out .card:not(.RED)')).slice(0, 160))).catch(() => console.log('no explain card'));
+console.log('history visible:', !(await p.$eval('#hist', (e) => e.hidden)));
+await p.click('#start'); await p.waitForTimeout(1500); await p.click('#snap');
+console.log('quality msg:', await p.textContent('#q'));
+console.log('stored:', await p.evaluate(() => JSON.parse(localStorage.getItem('dt.history')).map((h) => [h.level, !!h.photo])));
+await p.reload();
+console.log('history after reload:', !(await p.$eval('#hist', (e) => e.hidden)));
+// without answering exposure
+p.once('dialog', (d) => { console.log('dialog:', d.message()); d.dismiss(); });
+await p.evaluate(() => localStorage.clear()); await p.reload(); await p.click('button[type=submit]');
+console.log('errors:', errs);
+await b.close(); srv.kill();

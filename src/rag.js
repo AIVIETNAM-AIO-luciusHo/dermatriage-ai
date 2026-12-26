@@ -1,0 +1,62 @@
+// Retrieval + guarded LLM paraphrase. The LLM never decides the level: the rule engine re-runs on the server
+// from option ids only (no free text from the client), and any failure falls back to the fixed card text.
+import { readFileSync, readdirSync } from 'node:fs';
+import { triage, isSafeText, QUESTIONS } from './engine.js';
+
+const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').split(/[^a-z0-9]+/).filter((w) => w.length > 1);
+
+export function loadChunks(dir = new URL('../knowledge/', import.meta.url)) {
+  const chunks = JSON.parse(readFileSync(new URL('chunks.json', dir), 'utf8'));
+  for (const f of readdirSync(new URL('sources/', dir)).filter((n) => n.endsWith('.txt') && n !== 'README.txt'))
+    readFileSync(new URL('sources/' + f, dir), 'utf8').split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean)
+      .forEach((text, i) => chunks.push({ id: `${f}#${i}`, verified: true, source: f, url: '', text }));
+  return chunks;
+}
+
+// shortcut: BM25 over diacritic-stripped words, fine for a small corpus; switch to bge-m3 embeddings when the corpus grows.
+export function search(chunks, query, k = 3) {
+  const docs = chunks.map((c) => norm(c.text)), q = norm(query);
+  const avg = docs.reduce((s, d) => s + d.length, 0) / (docs.length || 1);
+  const df = (w) => docs.filter((d) => d.includes(w)).length;
+  return chunks.map((c, i) => {
+    let s = 0;
+    for (const w of new Set(q)) {
+      const tf = docs[i].filter((x) => x === w).length;
+      if (tf) s += Math.log(1 + (docs.length - df(w) + 0.5) / (df(w) + 0.5)) * (tf * 2.2) / (tf + 1.2 * (0.25 + 0.75 * docs[i].length / avg));
+    }
+    return [s, c];
+  }).filter(([s]) => s > 0).sort((a, b) => b[0] - a[0]).slice(0, k).map(([, c]) => c);
+}
+
+// Trust boundary: keep only known option ids.
+export function cleanAnswers(raw = {}) {
+  const a = {};
+  for (const q of QUESTIONS) {
+    const ok = new Set(q.options.map((o) => o[0]));
+    a[q.id] = q.type === 'multi' ? (Array.isArray(raw[q.id]) ? raw[q.id].filter((v) => ok.has(v)) : []) : (ok.has(raw[q.id]) ? raw[q.id] : undefined);
+  }
+  return a;
+}
+
+const LABELS = Object.fromEntries(QUESTIONS.flatMap((q) => q.options));
+
+export async function explain(raw, { chunks, llm }) {
+  const a = cleanAnswers(raw);
+  const r = triage(a);
+  const terms = [...(a.symptoms ?? []), a.exposure, a.rebound, a.duration].filter(Boolean).map((k) => LABELS[k]).join(' ');
+  const hits = search(chunks, `${terms} ${r.reasons.join(' ')} ngung dot ngot kham`);
+  const out = { level: r.level, reasons: r.reasons, next: r.next, disclaimer: r.disclaimer, sources: hits.map(({ id, source, url, verified }) => ({ id, source, url, verified })), explanation: null };
+  if (!hits.length) return out;
+  const prompt = `Bạn là trợ lý giải thích kết quả sàng lọc da. Mức đã được hệ thống quy tắc quyết định: ${r.level}. KHÔNG thay đổi mức, KHÔNG chẩn đoán, KHÔNG kê đơn hay nêu liều thuốc. Chỉ diễn giải lại bằng tiếng Việt đơn giản, tối đa 4 câu, dựa DUY NHẤT vào các tài liệu dưới đây. Nếu tài liệu không đủ, nói bạn không biết.\nLý do của hệ thống: ${r.reasons.join(' ')}\nTài liệu:\n${hits.map((h) => '- ' + h.text).join('\n')}`;
+  try {
+    const t = (await llm(prompt))?.trim();
+    if (t && t.length <= 700 && isSafeText(t)) out.explanation = t; // else fall back to fixed text
+  } catch { /* LLM down or slow: fixed card text still works */ }
+  return out;
+}
+
+export const ollama = (model = process.env.OLLAMA_MODEL || 'qwen2.5:3b', url = process.env.OLLAMA_URL || 'http://localhost:11434') =>
+  async (prompt) => {
+    const res = await fetch(`${url}/api/generate`, { method: 'POST', body: JSON.stringify({ model, prompt, stream: false, options: { temperature: 0.2 } }), signal: AbortSignal.timeout(30000) });
+    return (await res.json()).response;
+  };

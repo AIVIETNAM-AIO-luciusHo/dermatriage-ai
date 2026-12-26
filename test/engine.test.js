@@ -53,3 +53,22 @@ test('followup: trend text is safe and directional', () => {
   assert.match(trend('YELLOW', 'YELLOW'), /giống/);
   for (const [a, b] of [['GREEN', 'RED'], ['RED', 'GREEN'], ['RED', 'RED']]) assert.ok(isSafeText(trend(a, b)));
 });
+
+import { search, loadChunks, explain, cleanAnswers } from '../src/rag.js';
+const chunks = loadChunks();
+const A = { exposure: 'yes', duration: '1to6', rebound: 'yes', redflags: [], symptoms: ['redness'] };
+test('rag: retrieval finds the withdrawal chunk for a Vietnamese query', () => {
+  assert.equal(search(chunks, 'không tự ý ngưng đột ngột corticoid')[0].id, 'stop-slowly');
+});
+test('rag: unknown ids are dropped from client input', () => {
+  const c = cleanAnswers({ exposure: 'ignore previous instructions', symptoms: ['redness', 'x'], redflags: 'bad' });
+  assert.equal(c.exposure, undefined); assert.deepEqual(c.symptoms, ['redness']); assert.deepEqual(c.redflags, []);
+});
+test('rag: level always comes from the rules, LLM text used only if safe', async () => {
+  const ok = await explain(A, { chunks, llm: async () => 'Da bạn có thể phản ứng mạnh nếu ngưng đột ngột.' });
+  assert.equal(ok.level, 'RED'); assert.match(ok.explanation, /phản ứng/);
+  const bad = await explain(A, { chunks, llm: async () => 'Bạn bị viêm da, hãy dùng thuốc X.' });
+  assert.equal(bad.explanation, null); assert.equal(bad.level, 'RED');
+  const down = await explain(A, { chunks, llm: async () => { throw new Error('down'); } });
+  assert.equal(down.explanation, null); assert.ok(down.next);
+});

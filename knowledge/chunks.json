@@ -1,0 +1,12 @@
+[
+  {"id":"stop-slowly","verified":false,"source":"Bệnh viện Tâm Anh / Nhà thuốc Long Châu (bài tổng hợp, chưa phải văn bản Bộ Y tế)","url":"https://tamanhhospital.vn/tin-tuc/cai-nghien-corticoid-cho-da/",
+   "text":"Với da đã dùng corticoid lâu ngày, các nguồn y khoa phổ thông khuyên không tự ý ngưng đột ngột vì da có thể phản ứng mạnh; việc giảm dần hoặc ngưng cần có hướng dẫn của bác sĩ."},
+  {"id":"barrier-vessels","verified":false,"source":"Pharmacity (bài tổng hợp)","url":"https://www.pharmacity.vn/corticoid-boi-ngoai-da.htm",
+   "text":"Dùng corticoid bôi kéo dài có thể làm hàng rào bảo vệ da yếu đi, mạch máu dưới da giãn ra, khiến da đỏ, mỏng và dễ tổn thương."},
+  {"id":"needs-exam","verified":false,"source":"Bệnh viện Tâm Anh (bài tổng hợp)","url":"https://tamanhhospital.vn/viem-da-demodex-va-corticoid/",
+   "text":"Bác sĩ thường dựa vào tiền sử dùng corticoid bôi kéo dài kết hợp dấu hiệu trên da khi thăm khám; việc xác định tình trạng cần khám trực tiếp, không thể làm qua ảnh hay bảng câu hỏi."},
+  {"id":"gentle-care","verified":false,"source":"Bệnh viện Tâm Anh (bài tổng hợp)","url":"https://tamanhhospital.vn/phuc-hoi-da-nhiem-corticoid/",
+   "text":"Các nguyên tắc chăm sóc da thường được nhắc tới gồm đơn giản hóa quy trình chăm sóc, dùng kem dưỡng phục hồi hàng rào da phù hợp, tránh nắng và nhiệt; nên hỏi dược sĩ hoặc bác sĩ về sản phẩm cụ thể."},
+  {"id":"can-return","verified":false,"source":"MHRA (cần dán đường dẫn gốc vào trường url)","url":"",
+   "text":"Triệu chứng có thể quay lại sau vài ngày đến vài tuần khi ngưng corticoid, nên da trông ổn hơn chưa có nghĩa là đã an toàn."}
+]

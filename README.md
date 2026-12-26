@@ -8,7 +8,15 @@ Reference-only skin triage (Green/Yellow/Red) for people suspecting corticoid-co
 
 ```
 npm test        # rule + quality tests
-npm start       # http://localhost:8000
+npm start       # http://localhost:8000 (static UI + POST /api/explain)
 ```
 
 Status: quality thresholds and rules are starting values, to be reviewed with a dermatologist and the mini-benchmark. Follow-up (Day 3/7/14) is stored on-device only (`src/followup.js`). Not yet: RAG, LLM paraphrase.
+
+## RAG + LLM explanation (optional layer)
+
+`src/rag.js`: BM25 retrieval over `knowledge/`, then a local Ollama model (default `qwen2.5:3b`, set `OLLAMA_MODEL`/`OLLAMA_URL`) paraphrases the result.
+The rule engine re-runs on the server from option ids only; the LLM cannot change the level. Unsafe, slow or missing LLM output falls back to the fixed card.
+
+**Knowledge status:** `knowledge/chunks.json` holds 5 paraphrased notes from secondary sources, all `verified: false`. They are NOT QĐ 4416 text:
+the decision number and content could not be confirmed (no official source found). Paste verified text into `knowledge/sources/*.txt` (blank-line separated paragraphs) and it is loaded as verified.

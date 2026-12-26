@@ -1,0 +1,55 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { triage, isSafeText, QUESTIONS } from '../src/engine.js';
+import { quality } from '../src/quality.js';
+
+const lv = (a) => triage({ redflags: [], symptoms: [], ...a }).level;
+
+test('red flag always RED', () => assert.equal(lv({ exposure: 'no', redflags: ['swelling'] }), 'RED'));
+test('rebound after steroid-like cream is RED', () => assert.equal(lv({ exposure: 'yes', duration: 'lt1', rebound: 'yes' }), 'RED'));
+test('long use + thin skin is RED', () => assert.equal(lv({ exposure: 'unsure', duration: 'gt6', rebound: 'no', symptoms: ['thin'] }), 'RED'));
+test('exposure + symptom is YELLOW', () => assert.equal(lv({ exposure: 'yes', duration: 'lt1', rebound: 'no', symptoms: ['redness'] }), 'YELLOW'));
+test('no exposure, no symptoms is GREEN', () => assert.equal(lv({ exposure: 'no' }), 'GREEN'));
+test('no exposure, mild itch is GREEN', () => assert.equal(lv({ exposure: 'no', symptoms: ['itch'] }), 'GREEN'));
+test('RED outranks everything in a mixed case', () => assert.equal(lv({ exposure: 'yes', duration: '1to6', rebound: 'yes', symptoms: ['acne'] }), 'RED'));
+
+test('all result texts pass the forbidden-phrase guard', () => {
+  for (const a of [{ exposure: 'no' }, { exposure: 'yes', duration: '1to6', rebound: 'no' }, { exposure: 'yes', rebound: 'yes' }]) {
+    const r = triage({ redflags: [], symptoms: [], ...a });
+    for (const t of [...r.reasons, r.next, r.disclaimer]) assert.ok(isSafeText(t), t);
+  }
+  assert.ok(!isSafeText('Bạn bị viêm da'));
+});
+
+test('questions skip exposure follow-ups when exposure=no', () => {
+  const q = QUESTIONS.find((x) => x.id === 'rebound');
+  assert.equal(q.when({ exposure: 'no' }), false);
+  assert.equal(q.when({ exposure: 'yes' }), true);
+});
+
+const img = (w, h, f) => { const d = new Uint8ClampedArray(w * h * 4); for (let i = 0; i < w * h; i++) { const v = f(i % w, (i / w) | 0); d.set([v, v, v, 255], i * 4); } return { data: d, width: w, height: h }; };
+test('quality: flat mid-gray is blurry', () => assert.match(quality(img(64, 64, () => 130)).issues[0], /mờ/));
+test('quality: sharp checkerboard at good brightness passes blur+luma', () => {
+  const q = quality(img(64, 64, (x, y) => ((x + y) % 2 ? 100 : 160)));
+  assert.equal(q.ok, true);
+});
+test('quality: dark image flagged', () => assert.ok(quality(img(64, 64, (x, y) => ((x + y) % 2 ? 10 : 40))).issues.some((s) => /tối/.test(s))));
+
+import { dueDay, trend } from '../src/followup.js';
+const D = 864e5, t0 = 1e12;
+test('followup: nothing due on day 0, day 3 due after 3 days', () => {
+  assert.equal(dueDay([{ t: t0 }], t0 + 1000), null);
+  assert.equal(dueDay([{ t: t0 }], t0 + 3 * D), 3);
+});
+test('followup: next is day 7 after one follow-up, none after all done', () => {
+  assert.equal(dueDay([{ t: t0 }, { t: t0 + 3 * D }], t0 + 6 * D), null);
+  assert.equal(dueDay([{ t: t0 }, { t: t0 + 3 * D }], t0 + 7 * D), 7);
+  assert.equal(dueDay([{ t: t0 }, {}, {}, {}], t0 + 99 * D), null);
+  assert.equal(dueDay([], t0), null);
+});
+test('followup: trend text is safe and directional', () => {
+  assert.match(trend('GREEN', 'RED'), /cao hơn/);
+  assert.match(trend('RED', 'GREEN'), /quay lại/);
+  assert.match(trend('YELLOW', 'YELLOW'), /giống/);
+  for (const [a, b] of [['GREEN', 'RED'], ['RED', 'GREEN'], ['RED', 'RED']]) assert.ok(isSafeText(trend(a, b)));
+});

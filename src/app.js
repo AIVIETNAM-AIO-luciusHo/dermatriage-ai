@@ -55,6 +55,7 @@ form.addEventListener('submit', (e) => {
   save();
   if (prev) $('out').insertAdjacentHTML('beforeend', `<p><b>${trend(prev.level, r.level)}</b></p>`);
   renderHistory();
+  explainMore(a);
   $('cam').hidden = false;
   $('out').scrollIntoView({ behavior: 'smooth' });
 });
@@ -77,3 +78,13 @@ $('snap').onclick = () => {
   $('q').innerHTML = r.ok ? 'Ảnh đạt yêu cầu.' : r.issues.join('<br>') + '<br>Hãy chụp lại.';
   if (r.ok) { history.at(-1).photo = c.toDataURL('image/jpeg', 0.7); save(); renderHistory(); v.hidden = true; c.hidden = false; stream.getTracks().forEach((t) => t.stop()); $('snap').hidden = true; }
 };
+
+// Optional AI paraphrase. Only option ids are sent (no photo, no free text). If the server/LLM fails, the fixed card stays.
+async function explainMore(a) {
+  try {
+    const r = await (await fetch('/api/explain', { method: 'POST', body: JSON.stringify(a), signal: AbortSignal.timeout(35000) })).json();
+    if (!r.explanation || !isSafeText(r.explanation)) return;
+    const src = r.sources.map((s) => (s.url ? `<a href="${s.url}" target="_blank" rel="noopener">${s.source}</a>` : s.source) + (s.verified ? '' : ' (chưa xác minh)')).join('; ');
+    $('out').insertAdjacentHTML('beforeend', `<div class="card"><b>Giải thích thêm (AI diễn giải, chỉ mang tính tham khảo)</b><p>${r.explanation.replace(/[<>&]/g, '')}</p><p class="note">Nguồn: ${src}</p></div>`);
+  } catch { /* offline or no LLM: ignore */ }
+}

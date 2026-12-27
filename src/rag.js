@@ -47,11 +47,13 @@ export async function explain(raw, { chunks, llm }) {
   const hits = search(chunks, `${terms} ${r.reasons.join(' ')} ngung dot ngot kham`);
   const out = { level: r.level, reasons: r.reasons, next: r.next, disclaimer: r.disclaimer, sources: hits.map(({ id, source, url, verified }) => ({ id, source, url, verified })), explanation: null };
   if (!hits.length) return out;
-  const prompt = `Bạn là trợ lý giải thích kết quả sàng lọc da. Mức đã được hệ thống quy tắc quyết định: ${r.level}. KHÔNG thay đổi mức, KHÔNG chẩn đoán, KHÔNG kê đơn hay nêu liều thuốc. Chỉ diễn giải lại bằng tiếng Việt đơn giản, tối đa 4 câu, dựa DUY NHẤT vào các tài liệu dưới đây. Nếu tài liệu không đủ, nói bạn không biết.\nLý do của hệ thống: ${r.reasons.join(' ')}\nTài liệu:\n${hits.map((h) => '- ' + h.text).join('\n')}`;
-  try {
-    const t = (await llm(prompt))?.trim();
-    if (t && t.length <= 700 && isSafeText(t)) out.explanation = t; // else fall back to fixed text
-  } catch { /* LLM down or slow: fixed card text still works */ }
+  const prompt = `Bạn là trợ lý giải thích kết quả sàng lọc da. Chỉ viết bằng tiếng Việt có dấu. Nói trực tiếp với người dùng (xưng 'bạn'), tối đa 4 câu, giải thích vì sao nên hỏi bác sĩ hoặc dược sĩ, dựa chỉ vào tài liệu bên dưới. Không chẩn đoán, không kê đơn.\nTình trạng người dùng: ${r.reasons.join(' ')}\nTài liệu:\n${hits.map((h) => '- ' + h.text).join('\n')}`;
+  for (let i = 0; i < 2 && !out.explanation; i++) { // one retry: the small model sometimes drifts language
+    try {
+      const t = (await llm(prompt))?.trim();
+      if (t && t.length <= 700 && isSafeText(t)) out.explanation = t; // else retry, then fall back to fixed text
+    } catch { break; /* LLM down or slow: fixed card text still works */ }
+  }
   return out;
 }
 

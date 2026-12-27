@@ -20,3 +20,7 @@ The rule engine re-runs on the server from option ids only; the LLM cannot chang
 
 **Knowledge status:** `knowledge/chunks.json` holds 5 paraphrased notes from secondary sources, all `verified: false`. They are NOT QĐ 4416 text:
 the decision number and content could not be confirmed (no official source found). Paste verified text into `knowledge/sources/*.txt` (blank-line separated paragraphs) and it is loaded as verified.
+
+## Guards on LLM text
+`isSafeText` rejects forbidden phrases (diagnosis, dose, "hệ thống", level names), CJK, and non-Vietnamese syllable shapes (the 3B local model drifts into Indonesian/Chinese). Rejected output is retried once, then the fixed card is used.
+Browser smoke test: `test/e2e.mjs` (optional, needs Playwright + Chrome).

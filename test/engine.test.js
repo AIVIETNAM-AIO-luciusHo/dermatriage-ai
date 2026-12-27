@@ -24,6 +24,7 @@ test('all result texts pass the forbidden-phrase guard', () => {
 test('questions skip exposure follow-ups when exposure=no', () => {
   const q = QUESTIONS.find((x) => x.id === 'rebound');
   assert.equal(q.when({ exposure: 'no' }), false);
+  assert.equal(q.when({}), false); // unanswered: follow-ups stay hidden
   assert.equal(q.when({ exposure: 'yes' }), true);
 });
 
@@ -71,4 +72,25 @@ test('rag: level always comes from the rules, LLM text used only if safe', async
   assert.equal(bad.explanation, null); assert.equal(bad.level, 'RED');
   const down = await explain(A, { chunks, llm: async () => { throw new Error('down'); } });
   assert.equal(down.explanation, null); assert.ok(down.next);
+});
+test('guard rejects CJK drift from the local model', () => assert.ok(!isSafeText('Da bạn 敏感肌肤 rất đỏ')));
+test('rag: retries once after an unsafe answer', async () => {
+  let n = 0;
+  const r = await explain(A, { chunks, llm: async () => (n++ ? 'Hãy hỏi bác sĩ trước khi ngưng.' : '敏感肌肤') });
+  assert.equal(n, 2); assert.match(r.explanation, /bác sĩ/);
+});
+
+import { isVietnamese } from '../src/engine.js';
+import { readFileSync } from 'node:fs';
+test('isVietnamese: accepts all shipped Vietnamese text', () => {
+  const texts = JSON.parse(readFileSync(new URL('../knowledge/chunks.json', import.meta.url))).map((c) => c.text);
+  for (const t of texts) assert.ok(isVietnamese(t), t);
+  for (const a of [{ exposure: 'no' }, { exposure: 'yes', rebound: 'yes' }, { exposure: 'yes', duration: '1to6', symptoms: ['redness'] }]) {
+    const r = triage({ redflags: [], symptoms: [], ...a });
+    for (const t of [...r.reasons, r.next, r.disclaimer]) assert.ok(isVietnamese(t), t);
+  }
+});
+test('isVietnamese: rejects Indonesian and English drift', () => {
+  assert.ok(!isVietnamese('Da bạn bisa bùng lại setelah menghentikan penggunaan'));
+  assert.ok(!isVietnamese('Please consult your doctor'));
 });

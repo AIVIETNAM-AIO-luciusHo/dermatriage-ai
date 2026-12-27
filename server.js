@@ -13,6 +13,7 @@ createServer(async (req, res) => {
     let body = ''; for await (const c of req) { body += c; if (body.length > 5000) return send(413, '{}'); }
     try { return send(200, JSON.stringify(await explain(JSON.parse(body), { chunks, llm }))); } catch { return send(400, '{}'); }
   }
+  if (req.url === '/favicon.ico') return send(204, '');
   const p = req.url.split('?')[0] === '/' ? 'index.html' : normalize(req.url.split('?')[0]).replace(/^(\.\.[/\\])+/, '');
   if (!/^(index\.html|src\/[\w.]+\.js)$/.test(p.replace(/^\//, ''))) return send(404, 'not found', 'text/plain');
   try { send(200, await readFile(join(root, p)), TYPES[extname(p)]); } catch { send(404, 'not found', 'text/plain'); }

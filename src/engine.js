@@ -12,10 +12,10 @@ export const QUESTIONS = [
   ] },
   { id: 'duration', type: 'single', text: 'Bạn dùng sản phẩm đó trong bao lâu?', options: [
     ['lt1', 'Dưới 1 tháng'], ['1to6', '1–6 tháng'], ['gt6', 'Trên 6 tháng'],
-  ], when: (a) => a.exposure !== 'no' },
+  ], when: (a) => a.exposure === 'yes' || a.exposure === 'unsure' },
   { id: 'rebound', type: 'single', text: 'Khi giảm hoặc ngưng dùng, da có đỏ rát, nổi mụn hoặc bùng lại không?', options: [
     ['no', 'Không'], ['yes', 'Có'],
-  ], when: (a) => a.exposure !== 'no' },
+  ], when: (a) => a.exposure === 'yes' || a.exposure === 'unsure' },
   { id: 'symptoms', type: 'multi', text: 'Da bạn hiện có những biểu hiện nào?', options: [
     ['redness', 'Đỏ mặt'], ['burning', 'Rát bỏng'], ['itch', 'Ngứa'],
     ['acne', 'Mụn mủ/mụn viêm'], ['thin', 'Da mỏng, bóng, dễ tổn thương'], ['vessels', 'Giãn mạch, mạch máu nổi'],
@@ -59,5 +59,15 @@ function result(level, reasons) {
 }
 
 // Output guard: deterministic forbidden-phrase check run on any text shown to the user.
-export const FORBIDDEN = /(bạn bị|chẩn đoán là|chắc chắn là|kê đơn|liều dùng|hãy dùng thuốc)/i;
-export const isSafeText = (t) => !FORBIDDEN.test(t);
+export const FORBIDDEN = /(bạn bị|chẩn đoán là|chắc chắn là|kê đơn|liều|hãy dùng thuốc|hệ thống|mức (đỏ|vàng|xanh|red|yellow|green))/i;
+// Also rejects CJK: small local models sometimes drift into Chinese mid-sentence.
+export const isSafeText = (t) => !FORBIDDEN.test(t) && isVietnamese(t) && !/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(t);
+
+// Syllable-shape check on diacritic-stripped words: catches Indonesian/English/Chinese drift from small local models.
+// shortcut: shape only, not a dictionary (rare false pass like "set"); extend ALLOW for technical words.
+const ALLOW = new Set(['corticoid', 'steroid', 'tsdf', 'ldb', 'ai', 'qd', 'byt', 'zalo', 'mhra', 'demodex', 'online']);
+const SYL = /^(ngh|ng|nh|ch|gh|gi|kh|ph|qu|th|tr|[bcdghklmnpqrstvx])?[aeiouy]{1,3}(ch|ng|nh|[cmnpt])?$/;
+export function isVietnamese(t) {
+  const words = t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').match(/[a-z0-9]+/g) ?? [];
+  return words.every((w) => /\d/.test(w) || ALLOW.has(w) || SYL.test(w));
+}

@@ -24,3 +24,7 @@ the decision number and content could not be confirmed (no official source found
 ## Guards on LLM text
 `isSafeText` rejects forbidden phrases (diagnosis, dose, "hệ thống", level names), CJK, and non-Vietnamese syllable shapes (the 3B local model drifts into Indonesian/Chinese). Rejected output is retried once, then the fixed card is used.
 Browser smoke test: `test/e2e.mjs` (optional, needs Playwright + Chrome).
+
+## Mini-benchmark (photo quality fairness)
+Open `/bench.html` on each phone, pick the volunteer's self-reported tone (Fitzpatrick groups), press "Đo" a few times per lighting, then "Tải CSV". Only numbers are recorded, never images.
+Then: `node scripts/analyze-bench.mjs bench-*.csv` shows the reject rate per tone group. A big gap means the blur/brightness thresholds in `src/quality.js` need review. CSV files are git-ignored.

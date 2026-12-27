@@ -94,3 +94,16 @@ test('isVietnamese: rejects Indonesian and English drift', () => {
   assert.ok(!isVietnamese('Da bạn bisa bùng lại setelah menghentikan penggunaan'));
   assert.ok(!isVietnamese('Please consult your doctor'));
 });
+
+import { toCsv, parseCsv } from '../src/csv.js';
+import { analyze } from '../scripts/analyze-bench.mjs';
+test('csv: round trip and escaping', () => {
+  const rows = [{ device: 'A "x", 5', fst: 'V-VI', lighting: 'cua-so', blur: '80.0', luma: '120.0', clip: '0.010', ok: 1 }];
+  assert.match(toCsv(rows), /"A ""x"", 5"/);
+  assert.equal(parseCsv(toCsv([{ ...rows[0], device: 'P1' }]))[0].fst, 'V-VI');
+});
+test('bench analysis: finds a reject-rate gap between skin-tone groups', () => {
+  const r = (fst, ok) => ({ fst, ok: String(ok), blur: '70' });
+  const { groups, gap } = analyze([r('I-II', 1), r('I-II', 1), r('V-VI', 0), r('V-VI', 1)]);
+  assert.equal(groups.length, 2); assert.equal(gap, 0.5);
+});

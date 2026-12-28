@@ -2,3 +2,7 @@ group,label,reason,evidence
 fragrance,KHONG_NEN,Hương liệu dễ gây kích ứng cho da đang nhạy cảm; ưu tiên sản phẩm không hương liệu,aad-rosacea-guidance
 alcohol,KHONG_NEN,Cồn biến tính có thể làm da khô rát; hướng dẫn cho da trứng cá đỏ khuyên tránh,aad-rosacea-guidance
 surfactant_harsh,KHONG_NEN,Chất tẩy rửa mạnh có thể làm yếu hàng rào da; ưu tiên sữa rửa mặt dịu nhẹ,expert-opinion
+sensory_irritant,KHONG_NEN,Thành phần gây cảm giác mát/rát (bạc hà; long não; tinh dầu) dễ kích ứng da nhạy cảm,expert-opinion
+corticosteroid,KHONG_NEN,Đây là hoạt chất thuốc (corticoid) không phải thành phần mỹ phẩm thông thường. Hãy hỏi dược sĩ hoặc bác sĩ da liễu; không tự ngưng đột ngột nếu đã dùng lâu,expert-opinion
+rx_whitening,KHONG_NEN,Hoạt chất thuộc nhóm thuốc ở nhiều nước; nên có hướng dẫn của bác sĩ/dược sĩ,expert-opinion
+banned_mercury,KHONG_NEN,Thủy ngân bị cấm trong mỹ phẩm; không nên dùng sản phẩm này và nên hỏi dược sĩ hoặc cơ sở y tế,expert-opinion

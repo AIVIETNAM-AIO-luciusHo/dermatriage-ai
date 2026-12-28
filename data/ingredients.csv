@@ -39,3 +39,73 @@ sodium lauryl sulfate,sls,surfactant_harsh,high,no,expert-opinion,CosIng,no
 aqua,water;nuoc,base,low,no,none,CosIng,no
 phenoxyethanol,,preservative,low,no,none,CosIng,no
 tocopherol,vitamin e,antioxidant,low,no,none,CosIng,no
+clobetasol propionate,clobetasol,corticosteroid,high,no,expert-opinion,tên hoạt chất thuốc; phân nhóm: đội,no
+betamethasone,betamethasone dipropionate;betamethasone valerate,corticosteroid,high,no,expert-opinion,tên hoạt chất thuốc; phân nhóm: đội,no
+dexamethasone,,corticosteroid,high,no,expert-opinion,tên hoạt chất thuốc; phân nhóm: đội,no
+hydrocortisone,hydrocortisone acetate,corticosteroid,high,no,expert-opinion,tên hoạt chất thuốc; phân nhóm: đội,no
+triamcinolone acetonide,triamcinolone,corticosteroid,high,no,expert-opinion,tên hoạt chất thuốc; phân nhóm: đội,no
+fluocinolone acetonide,fluocinonide,corticosteroid,high,no,expert-opinion,tên hoạt chất thuốc; phân nhóm: đội,no
+mometasone furoate,mometasone,corticosteroid,high,no,expert-opinion,tên hoạt chất thuốc; phân nhóm: đội,no
+desonide,,corticosteroid,high,no,expert-opinion,tên hoạt chất thuốc; phân nhóm: đội,no
+prednisolone,,corticosteroid,high,no,expert-opinion,tên hoạt chất thuốc; phân nhóm: đội,no
+hydroquinone,,rx_whitening,high,no,expert-opinion,tên hoạt chất; cần đối chiếu quy định từng nước,no
+mercuric chloride,mercury;ammoniated mercury;thủy ngân,banned_mercury,high,no,expert-opinion,tên hoạt chất; cần đối chiếu quy định ASEAN,no
+azelaic acid,axit azelaic,azelaic,medium,no,expert-opinion,CosIng,no
+tranexamic acid,axit tranexamic,brightening,low,no,expert-opinion,CosIng,no
+arbutin,alpha-arbutin;alpha arbutin,brightening,low,no,expert-opinion,CosIng,no
+kojic acid,axit kojic,brightening,medium,no,expert-opinion,CosIng,no
+centella asiatica extract,rau má;centella;cica,soothing,low,no,expert-opinion,CosIng,no
+madecassoside,,soothing,low,no,expert-opinion,CosIng,no
+allantoin,,soothing,low,no,expert-opinion,CosIng,no
+bisabolol,,soothing,low,no,expert-opinion,CosIng,no
+beta-glucan,,soothing,low,no,expert-opinion,CosIng,no
+urea,,humectant,medium,no,expert-opinion,CosIng,no
+sodium pca,,humectant,low,no,expert-opinion,CosIng,no
+propanediol,,humectant,low,no,expert-opinion,CosIng,no
+butylene glycol,,humectant,low,no,expert-opinion,CosIng,no
+cholesterol,,ceramide,low,no,expert-opinion,CosIng,no
+cetearyl alcohol,cetyl alcohol;stearyl alcohol,emollient,low,no,expert-opinion,CosIng (cồn béo khác cồn biến tính),no
+caprylic/capric triglyceride,,emollient,low,no,expert-opinion,CosIng,no
+mineral oil,paraffinum liquidum,emollient,low,no,expert-opinion,CosIng,no
+jojoba oil,simmondsia chinensis seed oil,emollient,low,no,expert-opinion,CosIng,no
+ethylhexyl methoxycinnamate,octinoxate;octyl methoxycinnamate,sunscreen,medium,no,expert-opinion,CosIng,no
+homosalate,,sunscreen,medium,no,expert-opinion,CosIng,no
+ethylhexyl salicylate,octisalate,sunscreen,medium,no,expert-opinion,CosIng,no
+uvinul a plus,diethylamino hydroxybenzoyl hexyl benzoate,sunscreen,low,no,expert-opinion,CosIng,no
+tinosorb m,methylene bis-benzotriazolyl tetramethylbutylphenol,sunscreen,low,no,expert-opinion,CosIng,no
+sodium laureth sulfate,sles,surfactant_harsh,medium,no,expert-opinion,CosIng,no
+ammonium lauryl sulfate,,surfactant_harsh,high,no,expert-opinion,CosIng,no
+cocamidopropyl betaine,,surfactant_mild,low,no,expert-opinion,CosIng,no
+decyl glucoside,,surfactant_mild,low,no,expert-opinion,CosIng,no
+methylparaben,,preservative,low,no,none,CosIng,no
+propylparaben,,preservative,low,no,none,CosIng,no
+methylisothiazolinone,mit,preservative,high,no,expert-opinion,CosIng; chất gây dị ứng tiếp xúc đã biết,no
+chlorphenesin,,preservative,low,no,none,CosIng,no
+ethylhexylglycerin,,preservative,low,no,none,CosIng,no
+benzyl alcohol,,fragrance,medium,yes,aad-rosacea-guidance,Quy định EU 2023/1545; cần đối chiếu văn bản gốc,no
+benzyl salicylate,,fragrance,high,yes,aad-rosacea-guidance,Quy định EU 2023/1545; cần đối chiếu văn bản gốc,no
+benzyl benzoate,,fragrance,high,yes,aad-rosacea-guidance,Quy định EU 2023/1545; cần đối chiếu văn bản gốc,no
+cinnamal,cinnamaldehyde,fragrance,high,yes,aad-rosacea-guidance,Quy định EU 2023/1545; cần đối chiếu văn bản gốc,no
+cinnamyl alcohol,,fragrance,high,yes,aad-rosacea-guidance,Quy định EU 2023/1545; cần đối chiếu văn bản gốc,no
+citral,,fragrance,high,yes,aad-rosacea-guidance,Quy định EU 2023/1545; cần đối chiếu văn bản gốc,no
+farnesol,,fragrance,high,yes,aad-rosacea-guidance,Quy định EU 2023/1545; cần đối chiếu văn bản gốc,no
+hexyl cinnamal,,fragrance,high,yes,aad-rosacea-guidance,Quy định EU 2023/1545; cần đối chiếu văn bản gốc,no
+hydroxycitronellal,,fragrance,high,yes,aad-rosacea-guidance,Quy định EU 2023/1545; cần đối chiếu văn bản gốc,no
+isoeugenol,,fragrance,high,yes,aad-rosacea-guidance,Quy định EU 2023/1545; cần đối chiếu văn bản gốc,no
+alpha-isomethyl ionone,isomethyl ionone,fragrance,high,yes,aad-rosacea-guidance,Quy định EU 2023/1545; cần đối chiếu văn bản gốc,no
+lavandula angustifolia oil,lavender oil;tinh dầu oải hương,fragrance,high,no,expert-opinion,CosIng; tinh dầu thường chứa chất gây dị ứng hương liệu,no
+citrus aurantium dulcis peel oil,orange oil;tinh dầu cam,fragrance,high,no,expert-opinion,CosIng,no
+melaleuca alternifolia leaf oil,tea tree oil;tinh dầu tràm trà,fragrance,high,no,expert-opinion,CosIng,no
+mentha piperita oil,peppermint oil;tinh dầu bạc hà,sensory_irritant,high,no,expert-opinion,CosIng,no
+menthol,,sensory_irritant,high,no,expert-opinion,CosIng,no
+camphor,,sensory_irritant,high,no,expert-opinion,CosIng,no
+eucalyptus globulus leaf oil,eucalyptus oil;tinh dầu bạch đàn,sensory_irritant,high,no,expert-opinion,CosIng,no
+hamamelis virginiana extract,witch hazel,sensory_irritant,medium,no,expert-opinion,CosIng,no
+tocopheryl acetate,,antioxidant,low,no,none,CosIng,no
+resveratrol,,antioxidant,low,no,none,CosIng,no
+ferulic acid,,antioxidant,medium,no,expert-opinion,CosIng,no
+peptide,palmitoyl tripeptide-1;copper tripeptide-1,peptide,low,no,none,CosIng (tên chung; nhiều chất khác nhau),no
+xanthan gum,,base,low,no,none,CosIng,no
+carbomer,,base,low,no,none,CosIng,no
+sodium hydroxide,,base,low,no,none,CosIng,no
+citric acid,,ph_adjuster,low,no,none,CosIng,no

@@ -28,3 +28,8 @@ Browser smoke test: `test/e2e.mjs` (optional, needs Playwright + Chrome).
 ## Mini-benchmark (photo quality fairness)
 Open `/bench.html` on each phone, pick the volunteer's self-reported tone (Fitzpatrick groups), press "Đo" a few times per lighting, then "Tải CSV". Only numbers are recorded, never images.
 Then: `node scripts/analyze-bench.mjs bench-*.csv` shows the reject rate per tone group. A big gap means the blur/brightness thresholds in `src/quality.js` need review. CSV files are git-ignored.
+
+## Combo checker + evaluation
+`src/combo.js` reads `data/ingredients.csv`, `pair_rules.csv`, `single_rules.csv` (every row has a source and evidence level; `reviewed=no` until a pharmacist/dermatologist signs off). Page: `/combo.html`, API: `POST /api/combo`. No LLM involved; unknown ingredients are reported, never guessed.
+`LLM_BACKEND=openai LLM_URL=... LLM_MODEL=... LLM_API_KEY=...` swaps Ollama for any OpenAI-compatible endpoint (e.g. NVIDIA NIM; only stub-tested).
+`node scripts/eval-explain.mjs 40 out.csv` and `node scripts/eval-retrieval.mjs` measure the explanation layer and retrieval; results and caveats in `docs/EVAL_RESULTS.md`.

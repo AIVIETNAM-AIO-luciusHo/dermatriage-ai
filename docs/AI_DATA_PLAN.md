@@ -94,3 +94,12 @@ Cắt trước: NeMo Guardrails (giữ bảng so sánh backend), OCR nhãn, dbt/
 
 ## 6. Chưa xác minh
 Giấy phép SCIN/DDI/PAD-UFES-20/Fitzpatrick17k · Nemotron/Guardrails có hỗ trợ tiếng Việt không · điều kiện NVIDIA API · số lượng chất dị ứng hương liệu theo EU · hiệu năng RAGAS trên tiếng Việt. Các nguồn trên đến từ kết quả tìm kiếm tóm tắt, chưa đọc bản chính.
+
+## 7. Trạng thái thực hiện (cập nhật 30/12/2026, xem PR #9)
+- A1 bộ đánh giá: **đã có script và kết quả lần đầu** (40 ca), chưa có điểm chấm tay. Đo thấy và sửa 1 lỗi bộ lọc.
+- A2 combo: **đã có bản thử** chạy được trên trình duyệt (110 thành phần, 12 quy tắc cặp, 7 quy tắc đơn); chưa có nhãn chuyên gia nên chưa có độ chính xác.
+- A3 truy xuất: có script và 15 câu hỏi; kết quả vô nghĩa với 5 đoạn, chạy lại khi kho ≥ 30 đoạn.
+- A4 đo tông da: công cụ (PR #5) đã gộp; chưa đo với tình nguyện viên.
+- A5 NVIDIA: có công tắc `LLM_BACKEND=openai` (chỉ thử bằng giả lập); chưa thử NIM thật, chưa thử NeMo Guardrails.
+- D1 bảng thành phần: 110/150–300 dòng, tất cả `reviewed=no`. D2 chuẩn hóa: dùng CSV + test kiểm tra, chưa có script chuẩn hóa từ CosIng.
+- D3 bộ nhãn chuyên gia, D4 phân tích sử dụng: chưa làm.

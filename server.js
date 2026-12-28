@@ -15,6 +15,6 @@ createServer(async (req, res) => {
   }
   if (req.url === '/favicon.ico') return send(204, '');
   const p = req.url.split('?')[0] === '/' ? 'index.html' : normalize(req.url.split('?')[0]).replace(/^(\.\.[/\\])+/, '');
-  if (!/^(index\.html|src\/[\w.]+\.js)$/.test(p.replace(/^\//, ''))) return send(404, 'not found', 'text/plain');
+  if (!/^(index\.html|bench\.html|src\/[\w.]+\.js)$/.test(p.replace(/^\//, ''))) return send(404, 'not found', 'text/plain');
   try { send(200, await readFile(join(root, p)), TYPES[extname(p)]); } catch { send(404, 'not found', 'text/plain'); }
 }).listen(process.env.PORT || 8000, '127.0.0.1', () => console.log('http://localhost:' + (process.env.PORT || 8000)));

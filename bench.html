@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini-benchmark chất lượng ảnh</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:560px;margin:0 auto;padding:16px}video{width:100%;border-radius:8px;background:#000}
+label{display:block;margin:6px 0}button{font:inherit;padding:10px 16px;border-radius:8px;border:0;background:#0f6e6e;color:#fff;margin:4px 4px 4px 0}</style></head>
+<body>
+<h1>Mini-benchmark ảnh</h1>
+<p>Chỉ ghi các con số (độ nét, độ sáng, cháy sáng). <b>Không lưu ảnh, không ghi tên.</b> Tông da do chính tình nguyện viên tự chọn.</p>
+<label>Tên máy <input id="device" placeholder="vd: Galaxy A54"></label>
+<label>Tông da tự chọn (Fitzpatrick)
+  <select id="fst"><option>I-II</option><option>III-IV</option><option>V-VI</option></select></label>
+<label>Ánh sáng
+  <select id="light"><option>cua-so</option><option>den-phong</option><option>ngoai-troi</option><option>toi</option></select></label>
+<video id="v" autoplay playsinline muted></video><canvas id="c" hidden></canvas>
+<div><button id="start">Mở camera</button><button id="snap">Đo</button><button id="dl">Tải CSV</button></div>
+<p id="n"></p>
+<script type="module" src="src/bench.js"></script>
+</body></html>

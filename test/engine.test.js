@@ -107,3 +107,11 @@ test('bench analysis: finds a reject-rate gap between skin-tone groups', () => {
   const { groups, gap } = analyze([r('I-II', 1), r('I-II', 1), r('V-VI', 0), r('V-VI', 1)]);
   assert.equal(groups.length, 2); assert.equal(gap, 0.5);
 });
+test('darkening counts as a symptom (MHRA: redness may show as darker skin on darker complexions)', () => {
+  assert.equal(lv({ exposure: 'yes', duration: 'lt1', rebound: 'no', symptoms: ['darkening'] }), 'YELLOW');
+});
+test('shipped QD 4416 source is loaded as verified with its citation', () => {
+  const q = chunks.filter((c) => c.source === 'qd4416.txt');
+  assert.ok(q.length >= 4 && q.every((c) => c.verified));
+  assert.equal(search(chunks, 'thuốc bôi corticosteroid không rõ thành phần nguồn gốc')[0].source, 'qd4416.txt');
+});

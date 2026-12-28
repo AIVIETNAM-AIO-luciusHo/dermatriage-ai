@@ -1,4 +1,21 @@
-# Việc cần tự nghiên cứu: 2 điểm trước khi nộp
+# Kết quả research (28/12/2026) và việc còn lại
+
+## Đã xác nhận
+- **QĐ 4416/QĐ-BYT là có thật:** ban hành 06/12/2023, tài liệu chuyên môn "Hướng dẫn Chẩn đoán và điều trị các bệnh Da liễu", thay bản năm 2015, khoảng 80 bệnh. Nguồn: [caselaw.vn](https://caselaw.vn/van-ban-phap-luat/508728-quyet-dinh-so-4416-qd-byt-ngay-06-12-2023-cua-bo-truong-bo-y-te-ve-tai-lieu-chuyen-mon-huong-dan-chan-doan-va-dieu-tri-cac-benh-da-lieu), [luatvietnam.vn](https://luatvietnam.vn/y-te/quyet-dinh-4416-qd-byt-2023-huong-dan-chan-doan-va-dieu-tri-cac-benh-da-lieu-281365-d1.html), [dalieu.vn](https://dalieu.vn/huong-dan-chan-doan-va-dieu-tri-cac-benh-da-lieu-phien-ban-nam-2023-cap-nhat-nhung-kien-thuc-moi-nhat-cua-hon-80-benh-da-lieu-thong-nhat-dieu-tri-cac-benh-ve-da-thuong-gap-d4172.html). Ngày có hiệu lực: một nguồn ghi "từ ngày ký", một nguồn ghi 25/01/2024, chưa thống nhất.
+- **Điều chỉnh quan trọng:** tôi đọc toàn bộ bản PDF 474 trang ([Bệnh viện Thống Nhất đăng](https://bvtn.org.vn/huong-dan-chan-doan-va-dieu-tri-cac-benh-da-lieu-bo-y-te/)). **Không có chương riêng về viêm da hay da nhiễm corticoid.** Chỉ có 4 đoạn liên quan, đã chép nguyên văn vào `knowledge/sources/qd4416.txt` kèm vị trí: phòng bệnh trong phần Viêm da do Demodex (không tự ý dùng thuốc bôi chứa corticosteroid hoặc không rõ thành phần, nguồn gốc), yếu tố thuận lợi của Viêm nang lông, và hai đoạn trong Viêm da cơ địa (giảm liều từ từ, tác dụng phụ như mỏng da, teo da, giãn mạch, trứng cá).
+  - Vì vậy **đừng viết** "QĐ 4416 có chương về da nhiễm corticoid" hay "bốn chương" trên slide. Có thể viết: "dựa trên các khuyến cáo liên quan trong QĐ 4416/QĐ-BYT (06/12/2023) và hướng dẫn của MHRA".
+  - Việc còn lại: đối chiếu 4 đoạn trích với bản chính thức (trang thuvienphapluat.vn chặn truy cập tự động, nên bạn mở bằng trình duyệt), và xác nhận QĐ chưa bị sửa hay thay thế.
+- **MHRA (Anh):** có 2 trang chính thức, [tờ thông tin cho bệnh nhân](https://www.gov.uk/guidance/topical-corticosteroids-and-withdrawal-reactions) (đăng 15/09/2021, cập nhật 29/05/2024) và [Drug Safety Update](https://www.gov.uk/drug-safety-update/topical-corticosteroids-information-on-the-risk-of-topical-steroid-withdrawal-reactions) (15/09/2021). Các ý đã lấy: triệu chứng có thể xuất hiện sau vài ngày đến vài tuần khi ngưng; nếu tái phát trong 2 tuần thì đừng tự bôi lại mà hỏi bác sĩ; thường gặp sau dùng kéo dài trên 6 đến 12 tháng ở người lớn, trẻ em có thể chỉ sau khoảng 2 tháng; da sẫm màu có thể sạm hoặc xám thay vì đỏ. **Các số này tôi lấy qua công cụ tóm tắt trang web, bạn cần đọc lại trên trang gốc** trước khi trích dẫn.
+- **Phát hiện áp dụng cho quy tắc (cần bác sĩ xác nhận ở Việc 2):**
+  - Mốc 6 tháng ở dòng 3 không mâu thuẫn với MHRA (6 đến 12 tháng ở người lớn), nhưng **ứng dụng chưa hỏi tuổi**: trẻ em có thể bị chỉ sau 2 tháng. Hỏi bác sĩ có cần thêm câu hỏi tuổi hoặc cảnh báo "không dùng cho trẻ em" không.
+  - Lịch theo dõi đến ngày 14 phù hợp với mốc "trong vòng 2 tuần" của MHRA.
+  - Đã thêm lựa chọn "Da sạm hoặc xám hơn bình thường" vào câu hỏi biểu hiện (tính như một biểu hiện), vì MHRA nói da sẫm màu có thể không đỏ.
+- **NĐ 98/2021/NĐ-CP:** Điều 2 liệt kê "phần mềm" trong định nghĩa trang thiết bị y tế (kèm điều kiện), có hiệu lực 01/01/2022, hướng dẫn bởi [TT 05/2022/TT-BYT](https://luatvietnam.vn/y-te/thong-tu-05-2022-tt-byt-bo-y-te-227095-d1.html), được sửa bởi NĐ 04/2025 và NĐ 342/2025 theo một cơ sở dữ liệu. **Chưa kết luận được** ứng dụng này có phải thiết bị y tế hay không: cần đọc phần điều kiện về mục đích sử dụng ở Điều 2 và Phụ lục I của TT 05/2022, hoặc hỏi người làm pháp chế y tế.
+- **TT 06/2011/TT-BYT:** là thông tư quản lý mỹ phẩm, đã được sửa bởi TT 32/2019, TT 29/2020 và TT 34/2025. Phần quảng cáo mỹ phẩm bị bãi bỏ bởi TT 09/2015 theo một nguồn. Đừng dẫn "TT 06/2011" như căn cứ hiện hành cho quy tắc từ cấm; hãy tra văn bản quảng cáo hiện hành trước khi nêu trên slide.
+
+---
+
+# Việc cần tự làm (bản gốc, còn hiệu lực với các mục chưa xong)
 
 Hai việc này không thể giao cho AI vì cần văn bản gốc hoặc chuyên gia. Mỗi việc có: mục tiêu, tìm ở đâu, cần lấy gì, cách đưa vào dự án, và khi nào coi là xong.
 

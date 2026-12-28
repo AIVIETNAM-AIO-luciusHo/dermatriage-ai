@@ -18,7 +18,7 @@ export const QUESTIONS = [
   ], when: (a) => a.exposure === 'yes' || a.exposure === 'unsure' },
   { id: 'symptoms', type: 'multi', text: 'Da bạn hiện có những biểu hiện nào?', options: [
     ['redness', 'Đỏ mặt'], ['burning', 'Rát bỏng'], ['itch', 'Ngứa'],
-    ['acne', 'Mụn mủ/mụn viêm'], ['thin', 'Da mỏng, bóng, dễ tổn thương'], ['vessels', 'Giãn mạch, mạch máu nổi'],
+    ['acne', 'Mụn mủ/mụn viêm'], ['thin', 'Da mỏng, bóng, dễ tổn thương'], ['vessels', 'Giãn mạch, mạch máu nổi'], ['darkening', 'Da sạm hoặc xám hơn bình thường'],
   ] },
 ];
 

@@ -1,12 +1,46 @@
 [
-  {"id":"stop-slowly","verified":false,"source":"Bệnh viện Tâm Anh / Nhà thuốc Long Châu (bài tổng hợp, chưa phải văn bản Bộ Y tế)","url":"https://tamanhhospital.vn/tin-tuc/cai-nghien-corticoid-cho-da/",
-   "text":"Với da đã dùng corticoid lâu ngày, các nguồn y khoa phổ thông khuyên không tự ý ngưng đột ngột vì da có thể phản ứng mạnh; việc giảm dần hoặc ngưng cần có hướng dẫn của bác sĩ."},
-  {"id":"barrier-vessels","verified":false,"source":"Pharmacity (bài tổng hợp)","url":"https://www.pharmacity.vn/corticoid-boi-ngoai-da.htm",
-   "text":"Dùng corticoid bôi kéo dài có thể làm hàng rào bảo vệ da yếu đi, mạch máu dưới da giãn ra, khiến da đỏ, mỏng và dễ tổn thương."},
-  {"id":"needs-exam","verified":false,"source":"Bệnh viện Tâm Anh (bài tổng hợp)","url":"https://tamanhhospital.vn/viem-da-demodex-va-corticoid/",
-   "text":"Bác sĩ thường dựa vào tiền sử dùng corticoid bôi kéo dài kết hợp dấu hiệu trên da khi thăm khám; việc xác định tình trạng cần khám trực tiếp, không thể làm qua ảnh hay bảng câu hỏi."},
-  {"id":"gentle-care","verified":false,"source":"Bệnh viện Tâm Anh (bài tổng hợp)","url":"https://tamanhhospital.vn/phuc-hoi-da-nhiem-corticoid/",
-   "text":"Các nguyên tắc chăm sóc da thường được nhắc tới gồm đơn giản hóa quy trình chăm sóc, dùng kem dưỡng phục hồi hàng rào da phù hợp, tránh nắng và nhiệt; nên hỏi dược sĩ hoặc bác sĩ về sản phẩm cụ thể."},
-  {"id":"can-return","verified":false,"source":"MHRA (cần dán đường dẫn gốc vào trường url)","url":"",
-   "text":"Triệu chứng có thể quay lại sau vài ngày đến vài tuần khi ngưng corticoid, nên da trông ổn hơn chưa có nghĩa là đã an toàn."}
+ {
+  "id": "stop-slowly",
+  "verified": false,
+  "source": "Bệnh viện Tâm Anh / Nhà thuốc Long Châu (bài tổng hợp, chưa phải văn bản Bộ Y tế)",
+  "url": "https://tamanhhospital.vn/tin-tuc/cai-nghien-corticoid-cho-da/",
+  "text": "Với da đã dùng corticoid lâu ngày, các nguồn y khoa phổ thông khuyên không tự ý ngưng đột ngột vì da có thể phản ứng mạnh; việc giảm dần hoặc ngưng cần có hướng dẫn của bác sĩ."
+ },
+ {
+  "id": "barrier-vessels",
+  "verified": false,
+  "source": "Pharmacity (bài tổng hợp)",
+  "url": "https://www.pharmacity.vn/corticoid-boi-ngoai-da.htm",
+  "text": "Dùng corticoid bôi kéo dài có thể làm hàng rào bảo vệ da yếu đi, mạch máu dưới da giãn ra, khiến da đỏ, mỏng và dễ tổn thương."
+ },
+ {
+  "id": "needs-exam",
+  "verified": false,
+  "source": "Bệnh viện Tâm Anh (bài tổng hợp)",
+  "url": "https://tamanhhospital.vn/viem-da-demodex-va-corticoid/",
+  "text": "Bác sĩ thường dựa vào tiền sử dùng corticoid bôi kéo dài kết hợp dấu hiệu trên da khi thăm khám; việc xác định tình trạng cần khám trực tiếp, không thể làm qua ảnh hay bảng câu hỏi."
+ },
+ {
+  "id": "gentle-care",
+  "verified": false,
+  "source": "Bệnh viện Tâm Anh (bài tổng hợp)",
+  "url": "https://tamanhhospital.vn/phuc-hoi-da-nhiem-corticoid/",
+  "text": "Các nguyên tắc chăm sóc da thường được nhắc tới gồm đơn giản hóa quy trình chăm sóc, dùng kem dưỡng phục hồi hàng rào da phù hợp, tránh nắng và nhiệt; nên hỏi dược sĩ hoặc bác sĩ về sản phẩm cụ thể."
+ },
+ {
+  "id": "can-return",
+  "verified": false,
+  "source": "MHRA, tờ thông tin cho bệnh nhân (gov.uk), đăng 15/09/2021, cập nhật 29/05/2024",
+  "url": "https://www.gov.uk/guidance/topical-corticosteroids-and-withdrawal-reactions",
+  "text": "Theo MHRA (Anh), các dấu hiệu có thể xuất hiện sau vài ngày đến vài tuần khi ngưng corticoid bôi. Nếu da tái phát trong vòng 2 tuần sau khi ngưng, đừng tự bôi lại mà hãy hỏi bác sĩ.",
+  "note": "Số liệu lấy qua công cụ tóm tắt trang web, cần đối chiếu với trang gốc trước khi dùng làm trích dẫn."
+ },
+ {
+  "id": "mhra-risk",
+  "verified": false,
+  "source": "MHRA, Drug Safety Update (gov.uk), 15/09/2021",
+  "url": "https://www.gov.uk/drug-safety-update/topical-corticosteroids-information-on-the-risk-of-topical-steroid-withdrawal-reactions",
+  "text": "Theo MHRA, phản ứng sau khi ngưng corticoid bôi thường gặp sau khi dùng rất thường xuyên hoặc kéo dài các loại mạnh, ví dụ trên 6 đến 12 tháng ở người lớn, và ở trẻ em có thể chỉ sau khoảng 2 tháng. Da có thể đỏ lan ra ngoài vùng đã bôi, rát bỏng, và ở da sẫm màu có thể sạm hoặc xám hơn thay vì đỏ.",
+  "note": "Số liệu lấy qua công cụ tóm tắt trang web, cần đối chiếu với trang gốc."
+ }
 ]

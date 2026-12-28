@@ -1,0 +1,41 @@
+inci,alias,group,irritant,fragrance_allergen,evidence,source,reviewed
+retinol,vitamin a;vitamin a alcohol,retinoid,high,no,expert-opinion,CosIng (tên INCI); phân nhóm: đội,no
+retinyl palmitate,retinyl ester,retinoid,medium,no,expert-opinion,CosIng; phân nhóm: đội,no
+retinal,retinaldehyde,retinoid,high,no,expert-opinion,CosIng; phân nhóm: đội,no
+adapalene,,retinoid,high,no,expert-opinion,tên hoạt chất; phân nhóm: đội,no
+tretinoin,retinoic acid,retinoid,high,no,expert-opinion,tên hoạt chất; phân nhóm: đội,no
+glycolic acid,axit glycolic;glycolic,aha,high,no,expert-opinion,CosIng; phân nhóm: đội,no
+lactic acid,axit lactic,aha,medium,no,expert-opinion,CosIng; phân nhóm: đội,no
+mandelic acid,axit mandelic,aha,medium,no,expert-opinion,CosIng; phân nhóm: đội,no
+salicylic acid,axit salicylic;bha,bha,high,no,expert-opinion,CosIng; phân nhóm: đội,no
+benzoyl peroxide,bpo,bpo,high,no,expert-opinion,tên hoạt chất; phân nhóm: đội,no
+ascorbic acid,vitamin c;l-ascorbic acid;axit ascorbic,vitc,medium,no,expert-opinion,CosIng; phân nhóm: đội,no
+ascorbyl glucoside,,vitc,low,no,expert-opinion,CosIng; phân nhóm: đội,no
+niacinamide,vitamin b3,niacinamide,low,no,expert-opinion,CosIng; phân nhóm: đội,no
+alcohol denat,cồn;ethanol;alcohol,alcohol,medium,no,aad-rosacea-guidance,CosIng; AAD (tránh cồn cho da trứng cá đỏ),no
+parfum,fragrance;perfume;hương liệu;aroma,fragrance,high,no,aad-rosacea-guidance,CosIng; AAD (ưu tiên không hương liệu),no
+linalool,,fragrance,high,yes,aad-rosacea-guidance,Quy định EU 2023/1545 (chất gây dị ứng hương liệu); cần đối chiếu văn bản gốc,no
+limonene,,fragrance,high,yes,aad-rosacea-guidance,Quy định EU 2023/1545; cần đối chiếu văn bản gốc,no
+citronellol,,fragrance,high,yes,aad-rosacea-guidance,Quy định EU 2023/1545; cần đối chiếu văn bản gốc,no
+geraniol,,fragrance,high,yes,aad-rosacea-guidance,Quy định EU 2023/1545; cần đối chiếu văn bản gốc,no
+eugenol,,fragrance,high,yes,aad-rosacea-guidance,Quy định EU 2023/1545; cần đối chiếu văn bản gốc,no
+coumarin,,fragrance,high,yes,aad-rosacea-guidance,Quy định EU 2023/1545; cần đối chiếu văn bản gốc,no
+glycerin,glycerol,humectant,low,no,expert-opinion,CosIng,no
+hyaluronic acid,sodium hyaluronate,humectant,low,no,expert-opinion,CosIng,no
+panthenol,vitamin b5,humectant,low,no,expert-opinion,CosIng,no
+ceramide np,ceramide 3;ceramide,ceramide,low,no,expert-opinion,CosIng,no
+ceramide ap,,ceramide,low,no,expert-opinion,CosIng,no
+ceramide eop,,ceramide,low,no,expert-opinion,CosIng,no
+squalane,,emollient,low,no,expert-opinion,CosIng,no
+petrolatum,vaseline,emollient,low,no,expert-opinion,CosIng,no
+shea butter,butyrospermum parkii butter,emollient,low,no,expert-opinion,CosIng,no
+dimethicone,,emollient,low,no,expert-opinion,CosIng,no
+zinc oxide,,sunscreen,low,no,aad-rosacea-guidance,CosIng; AAD (chống nắng khoáng cho da nhạy cảm),no
+titanium dioxide,,sunscreen,low,no,aad-rosacea-guidance,CosIng; AAD,no
+avobenzone,butyl methoxydibenzoylmethane,sunscreen,medium,no,expert-opinion,CosIng,no
+octocrylene,,sunscreen,medium,no,expert-opinion,CosIng,no
+tinosorb s,bis-ethylhexyloxyphenol methoxyphenyl triazine,sunscreen,low,no,expert-opinion,CosIng,no
+sodium lauryl sulfate,sls,surfactant_harsh,high,no,expert-opinion,CosIng,no
+aqua,water;nuoc,base,low,no,none,CosIng,no
+phenoxyethanol,,preservative,low,no,none,CosIng,no
+tocopherol,vitamin e,antioxidant,low,no,none,CosIng,no

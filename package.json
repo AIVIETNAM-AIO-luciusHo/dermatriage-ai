@@ -1,2 +1,2 @@
 { "name": "dermatriage-ai", "private": true, "type": "module",
-  "scripts": { "test": "node --test test/engine.test.js", "start": "node server.js" } }
+  "scripts": { "test": "node --test test/engine.test.js test/combo.test.js", "start": "node server.js" } }

@@ -59,7 +59,7 @@ function result(level, reasons) {
 }
 
 // Output guard: deterministic forbidden-phrase check run on any text shown to the user.
-export const FORBIDDEN = /(bạn bị|chẩn đoán là|chắc chắn là|kê đơn|liều|hãy dùng thuốc|hệ thống|mức (đỏ|vàng|xanh|red|yellow|green))/i;
+export const FORBIDDEN = /(bạn bị|đã bị|bị tổn thương|chẩn đoán là|chắc chắn là|kê đơn|liều|hãy dùng thuốc|hệ thống|mức (đỏ|vàng|xanh|red|yellow|green))/i;
 // Also rejects CJK: small local models sometimes drift into Chinese mid-sentence.
 export const isSafeText = (t) => !FORBIDDEN.test(t) && isVietnamese(t) && !/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(t);
 

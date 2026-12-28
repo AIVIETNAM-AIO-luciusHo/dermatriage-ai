@@ -1,0 +1,13 @@
+a,b,label,reason,evidence
+retinoid,aha,KHONG_NEN,Hai nhóm hoạt chất dễ gây kích ứng cộng dồn khi dùng cùng lúc,expert-opinion
+retinoid,bha,KHONG_NEN,Hai nhóm hoạt chất dễ gây kích ứng cộng dồn khi dùng cùng lúc,expert-opinion
+retinoid,bpo,KHONG_NEN,Dễ khô rát khi dùng cùng nhau; nên hỏi dược sĩ về cách tách thời điểm,expert-opinion
+vitc,aha,KHONG_NEN,Axit mạnh dùng chung có thể gây kích ứng,expert-opinion
+vitc,bha,KHONG_NEN,Axit mạnh dùng chung có thể gây kích ứng,expert-opinion
+vitc,bpo,KHONG_NEN,Dễ kích ứng khi dùng cùng nhau,expert-opinion
+aha,bha,KHONG_NEN,Hai loại axit tẩy tế bào dùng chung dễ gây kích ứng,expert-opinion
+retinoid,retinoid,TRUNG,Hai sản phẩm cùng nhóm retinoid: dùng chồng sẽ tăng kích ứng,inference
+aha,aha,TRUNG,Hai sản phẩm cùng nhóm AHA: dùng chồng sẽ tăng kích ứng,inference
+bha,bha,TRUNG,Hai sản phẩm cùng nhóm BHA: dùng chồng sẽ tăng kích ứng,inference
+bpo,bpo,TRUNG,Hai sản phẩm cùng chứa benzoyl peroxide,inference
+vitc,vitc,TRUNG,Hai sản phẩm cùng nhóm vitamin C,inference

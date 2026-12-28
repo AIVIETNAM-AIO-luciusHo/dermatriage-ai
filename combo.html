@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiểm tra combo mỹ phẩm</title>
+<style>
+  body{font:16px/1.5 system-ui,sans-serif;max-width:560px;margin:0 auto;padding:16px;color:#1b2b2b}
+  h1{font-size:1.3rem;color:#0f6e6e} .note{font-size:.85rem;color:#556}
+  textarea,input{width:100%;box-sizing:border-box;font:inherit;padding:8px;border:1px solid #cdd;border-radius:8px;margin:4px 0}
+  button{font:inherit;padding:10px 16px;border-radius:8px;border:0;background:#0f6e6e;color:#fff;margin:4px 4px 4px 0}
+  .card{border-radius:10px;padding:12px;margin-top:10px;color:#111}
+  .NEN{background:#c8f0d2}.KHONG_NEN{background:#ffc9c9}.TRUNG{background:#fff0b3}
+</style>
+</head>
+<body>
+<h1>Kiểm tra combo mỹ phẩm</h1>
+<p class="note">Công cụ tham khảo, <b>không thay thế ý kiến bác sĩ/dược sĩ</b>. Dán danh sách thành phần (INCI) in trên bao bì từng sản phẩm, cách nhau bằng dấu phẩy. Chỉ danh sách thành phần được gửi đi, không có thông tin cá nhân.</p>
+<form id="f"></form>
+<button id="add" type="button">+ Thêm sản phẩm</button><button id="go" type="button">Phân tích</button>
+<div id="out"></div>
+<script>
+const f = document.getElementById('f'), out = document.getElementById('out');
+const LABEL = { NEN: 'NÊN', KHONG_NEN: 'KHÔNG NÊN', TRUNG: 'TRÙNG' };
+const EV = { 'aad-rosacea-guidance': 'Theo hướng dẫn AAD cho da trứng cá đỏ', 'expert-opinion': 'Ý kiến chuyên gia, chưa được duyệt', inference: 'Suy luận, chưa được duyệt' };
+const el = (t, cls, txt) => Object.assign(document.createElement(t), { className: cls || '', textContent: txt || '' });
+function addProduct() {
+  const n = f.querySelectorAll('textarea').length + 1; if (n > 6) return;
+  const name = el('input'); name.placeholder = 'Tên sản phẩm ' + n;
+  const inci = el('textarea'); inci.rows = 3; inci.placeholder = 'Aqua, Glycerin, Retinol, ...';
+  f.append(name, inci);
+}
+addProduct(); addProduct();
+document.getElementById('add').onclick = addProduct;
+document.getElementById('go').onclick = async () => {
+  const names = f.querySelectorAll('input'), incis = f.querySelectorAll('textarea');
+  const products = [...incis].map((t, i) => ({ name: names[i].value || 'Sản phẩm ' + (i + 1), inci: t.value })).filter((p) => p.inci.trim());
+  out.replaceChildren();
+  if (!products.length) return out.append(el('p', 'note', 'Hãy nhập ít nhất một danh sách thành phần.'));
+  const r = await (await fetch('/api/combo', { method: 'POST', body: JSON.stringify({ products }) })).json();
+  if (r.warning) out.append(el('div', 'card TRUNG', r.warning));
+  if (!r.items.length) out.append(el('p', 'note', 'Không thấy cặp thành phần nào cần lưu ý trong những gì nhận diện được.'));
+  for (const i of r.items) {
+    const c = el('div', 'card ' + i.label);
+    c.append(el('b', '', LABEL[i.label] + (i.products.length ? ': ' + i.products.join(' + ') : '')), el('div', '', i.reason), el('div', 'note', EV[i.evidence] || i.evidence));
+    out.append(c);
+  }
+  for (const u of r.unknown) out.append(el('p', 'note', 'Chưa nhận diện ở "' + u.product + '": ' + u.ingredients.join(', ')));
+  out.append(el('p', 'note', r.note));
+};
+</script>
+</body>
+</html>

@@ -58,3 +58,34 @@ Câu nói an toàn: "bổ sung cho công cụ hiện có ở chỗ mà công c�
 - Làm lại `index.html` và `combo.html` theo token thật, màn hình mỗi câu một trang, thẻ kết quả có biểu tượng + nút chính.
 - Chạy kiểm tra khả năng tiếp cận tự động và sửa lỗi.
 - Dựng 4 màn hình mẫu (Figma-style) cho slide/tài liệu.
+
+---
+# Cập nhật 30/12/2026: đọc thêm loreal.com/vi-vn và tìm thông tin Brandstorm
+
+## 8. Việc quan trọng nhất: hạn đăng ký có thể sớm hơn hạn nội bộ 15/01
+- Trang `brandstorm.loreal.com/en/challenges/vietnam` **trả về 403 khi công cụ truy cập tự động**, nên tôi **chưa đọc được** đề bài, hạn nộp, điều kiện và giải thưởng của Việt Nam.
+- Tìm kiếm cho thấy các nguồn **mâu thuẫn nhau** về hạn: 13/01/2027, 20/03/2027, 31/03/2027 (nhiều nguồn là trang trường học/diễn đàn, không phải chính thức; hạn có thể khác theo từng nước). Có nguồn nói hạn đăng ký là **13/01/2027**. Nếu đúng, hạn 15/01 của đội đã **trễ**.
+  - Nguồn: [EAE Madrid](https://www.eaemadrid.com/en/events/loreal-brandstorm-2027), [TARGETjobs](https://targetjobs.co.uk/jobs/loreal-brandstorm-2027-shape-future-health-beauty-263587), [Unstop India](https://unstop.com/competitions/crp-loreal-brandstorm-2027-loreal-1806930), [Wisevoter](https://wisevoter.com/world/2026/12/07/loreal-brandstorm-2027-nvidia-training).
+- **Việc cần làm ngay hôm nay:** mở trang Việt Nam bằng trình duyệt (đã đăng nhập nếu cần), chép lại hạn đăng ký và hạn nộp, điều kiện (tuổi, sinh viên, 3 thành viên), chụp màn hình và dán vào repo để tôi cập nhật lịch.
+- Thông tin chung (từ kết quả tìm kiếm, chưa kiểm chứng ở nguồn chính thức): đội 3 người, tuổi 18–30, nộp 3 slide + video 3 phút; đề 2027 gắn với da liễu và AI; L'Oréal công bố 03/12 chương trình học NVIDIA Training với tối đa 4 webinar AI dành cho thí sinh ([Mass Market Retailers](https://massmarketretailers.com/loreal-and-partner-nvidia-to-advance-beauty-innovation/)). Nên tham gia và nhắc đến trong phần AI.
+
+## 9. Điều tìm thấy trên loreal.com/vi-vn (đã đọc 3 trang)
+- Mục **Dược mỹ phẩm** của L'Oréal Việt Nam liệt kê: Vichy, La Roche-Posay, SkinCeuticals, CeraVe (trang ghi sai "CereVe"). Skinbetter Science không có ở Việt Nam.
+- **Không có trang web riêng của LRP và CeraVe do L'Oréal vận hành ở Việt Nam.** Liên kết dẫn tới: La Roche-Posay và CeraVe → `dermaclub.com.vn` (nhà bán lẻ bên thứ ba); Vichy → `vichy.com` (trang toàn cầu); SkinCeuticals → fanpage Facebook. Dù vậy một bài tìm kiếm khác thấy `larocheposay.vn` có nhắc Spotscan+ (chưa xác nhận).
+- **Không thấy công cụ chẩn đoán da nào** (Spotscan, v.v.) trên 3 trang đã đọc; mục "Beauty Tech" toàn cầu liệt kê CreAItech, Lancôme Hapta, Beauty Genius, Cell Bioprint (chưa mở).
+- Giao diện: menu chính mở rộng, bộ chuyển ngôn ngữ en / vi-VN, băng chuyền ảnh tự chạy, chân trang có liên kết mạng xã hội. Trang có **bảng "Khả năng tiếp cận"** cho người dùng bật/tắt **ảnh động** và **tương phản cao**, và ghi "Accessibility partially compliant". Màu, phông, bố cục **không xác định được** (nội dung đã bị chuyển thành văn bản).
+- Có chính sách riêng tư cho Việt Nam (`/vi-vn/vietnam/privacy-policy/`) và nút cài đặt cookie; chưa đọc nội dung.
+- Số liệu của mảng LDB (toàn cầu, từ trang L'Oréal): 5 thương hiệu; "3 trong 4 thương hiệu được bác sĩ da liễu kê đơn nhiều nhất"; hơn 320.000 chuyên gia y tế tiếp cận năm 2025; số 1 dược mỹ phẩm với 25,8% thị phần; La Roche-Posay được hơn 100.000 bác sĩ da liễu giới thiệu. [Trang LDB](https://www.loreal.com/en/dermatological-beauty-division/)
+- **L'Oréal Act for Dermatology:** quỹ 20 triệu euro, 5 năm, cùng WHO và ILDS; có **ngân hàng ảnh bệnh lý da mở, được bác sĩ da liễu chứng nhận**; "Global Skin Health Observatory" (nói 158 nước; một thông cáo khác nói 194 nước), báo cáo hơn một phần ba số nước có ≤ 1 bác sĩ da liễu trên 100.000 dân. [Act for Dermatology](https://www.loreal.com/en/articles/commitments/act-for-dermatology/). Tên, quy mô, giấy phép của ngân hàng ảnh **chưa rõ**; cần xem trước khi dùng (xem `docs/AI_DATA_PLAN.md`).
+
+## 10. Trả lời lại các câu hỏi ở mục 6
+1. **"Hệ thống có sẵn" là gì?** Vẫn chưa biết. Điều rút ra: ở Việt Nam, L'Oréal **không vận hành trang riêng cho LRP/CeraVe**; điểm tiếp xúc người dùng là trang bán lẻ bên thứ ba, fanpage và nhà thuốc. Vì vậy giao diện nên là **thành phần nhúng được** (trang web di động nhỏ, mở bằng liên kết hoặc mã QR đặt ở nhà thuốc/bao bì/fanpage), không phụ thuộc vào một website thương hiệu. Vẫn cần bạn xác nhận chức năng cụ thể của công ty mà dự án nâng cấp.
+2. **Bộ thiết kế chính thức:** không tìm thấy công khai. Dùng token trung tính (mục 5) và thay khi công ty cung cấp. Có thể bắt chước bảng "Khả năng tiếp cận" (tắt ảnh động, tương phản cao) vì đó là mẫu L'Oréal đã dùng.
+3. **Công nghệ:** không xác định. Giữ HTML + JS thuần, không bước build, để dễ nhúng vào mọi nền tảng.
+4. **Đối tượng:** hai khả năng: người tiêu dùng tự dùng, hoặc dược sĩ/chuyên viên tư vấn dùng với khách. Số liệu "ít bác sĩ da liễu" ủng hộ vai trò **dược sĩ là điểm chuyển tuyến đầu tiên**. Nên xác nhận với đề bài Brandstorm Việt Nam.
+5. **Ràng buộc thương hiệu/pháp lý:** chưa đọc được điều khoản Brandstorm; cần xem trước khi dùng logo, tên thương hiệu hay hình ảnh bác sĩ. Khi chưa có phép, giữ tên đội và màu trung tính, ghi "đề xuất cho LDB" thay vì dùng logo.
+
+## 11. Câu hỏi còn lại cần bạn trả lời
+1. Hạn đăng ký và hạn nộp **chính thức** của Việt Nam là ngày nào, và đội đã đăng ký chưa?
+2. Đề bài Việt Nam yêu cầu cải tiến chức năng cụ thể nào (nội dung chữ trên trang)? Dán nguyên văn cho tôi.
+3. Công ty/đề bài có chỉ định nền tảng người dùng (website, Zalo, Facebook, nhà thuốc)?

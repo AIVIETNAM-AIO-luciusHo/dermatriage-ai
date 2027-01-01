@@ -1,3 +1,5 @@
+> **Đính chính 02/01/2027:** mốc "6 đến 12 tháng ở người lớn" ghi bên dưới KHÔNG có trong tờ thông tin MHRA khi đọc lại trực tiếp. Xem `docs/EVIDENCE_TABLE.md` mục D.
+
 # Kết quả research (28/12/2026) và việc còn lại
 
 ## Đã xác nhận

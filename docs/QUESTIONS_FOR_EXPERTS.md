@@ -37,7 +37,7 @@ Bảng quy tắc hiện tại, mỗi dòng xin chọn **Đồng ý / Đổi thà
 
 Câu hỏi thêm:
 - B8. Nhóm nào đang bị xếp **Xanh** mà thầy/cô thấy **không nên** xếp Xanh? (Quan trọng nhất.)
-- B9. Mốc **6 tháng** (B3) và **1 tháng** (B5) có hợp lý không? MHRA ghi thường gặp sau 6 đến 12 tháng ở người lớn và có thể chỉ sau khoảng 2 tháng ở trẻ em.
+- B9. Mốc **6 tháng** (B3) và **1 tháng** (B5) có hợp lý không? MHRA chỉ ghi "dùng rất thường xuyên hoặc kéo dài corticoid mạnh" và có thể chỉ sau khoảng 2 tháng ở trẻ em (không nêu mốc tháng cho người lớn).
 - B10. Công cụ **chưa hỏi tuổi**. Có cần hỏi tuổi, hoặc ghi rõ "chỉ dùng cho người từ 18 tuổi"? Với trẻ em và thai phụ có cần cảnh báo riêng không?
 - B11. Danh sách dấu hiệu nguy hiểm (B1) có thiếu gì? Có dấu hiệu nào nên đi **cấp cứu** thay vì "đi khám sớm"?
 

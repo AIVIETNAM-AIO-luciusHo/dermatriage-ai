@@ -79,3 +79,9 @@ test('GREEN never calls the LLM; assertive wording ("da đã bị tổn thương
   const { isSafeText } = await import('../src/engine.js');
   assert.equal(isSafeText('Da của bạn đã bị tổn thương do kem, bạn nên đi khám.'), false);
 });
+
+test('a corticosteroid in the ingredient list is flagged KHONG_NEN and named', () => {
+  const r = analyze([P('Kem trộn', 'Aqua, Clobetasol Propionate, Glycerin')], data);
+  assert.ok(r.items.some((i) => i.label === 'KHONG_NEN' && /corticoid/.test(i.reason)));
+});
+test('ingredient table has at least 100 rows', () => assert.ok(data.ingredients.length >= 100));

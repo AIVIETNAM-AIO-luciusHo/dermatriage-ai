@@ -14,6 +14,7 @@
 </style>
 </head>
 <body>
+<p class="note"><a href="/">&larr; Quay lại sàng lọc</a></p>
 <h1>Kiểm tra combo mỹ phẩm</h1>
 <p class="note">Công cụ tham khảo, <b>không thay thế ý kiến bác sĩ/dược sĩ</b>. Dán danh sách thành phần (INCI) in trên bao bì từng sản phẩm, cách nhau bằng dấu phẩy. Chỉ danh sách thành phần được gửi đi, không có thông tin cá nhân.</p>
 <form id="f"></form>
@@ -22,7 +23,7 @@
 <script>
 const f = document.getElementById('f'), out = document.getElementById('out');
 const LABEL = { NEN: 'NÊN', KHONG_NEN: 'KHÔNG NÊN', TRUNG: 'TRÙNG' };
-const EV = { 'aad-rosacea-guidance': 'Theo hướng dẫn AAD cho da trứng cá đỏ', 'expert-opinion': 'Ý kiến chuyên gia, chưa được duyệt', inference: 'Suy luận, chưa được duyệt' };
+const EV = { 'asean-annex-ii': 'Theo danh mục chất cấm trong mỹ phẩm của ASEAN (Annex II)', 'aad-rosacea-guidance': 'Theo hướng dẫn AAD cho da trứng cá đỏ', 'expert-opinion': 'Ý kiến chuyên gia, chưa được duyệt', inference: 'Suy luận, chưa được duyệt' };
 const el = (t, cls, txt) => Object.assign(document.createElement(t), { className: cls || '', textContent: txt || '' });
 function addProduct() {
   const n = f.querySelectorAll('textarea').length + 1; if (n > 6) return;

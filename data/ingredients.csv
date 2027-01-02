@@ -109,3 +109,7 @@ xanthan gum,,base,low,no,none,CosIng,no
 carbomer,,base,low,no,none,CosIng,no
 sodium hydroxide,,base,low,no,none,CosIng,no
 citric acid,,ph_adjuster,low,no,none,CosIng,no
+halobetasol propionate,halobetasol,corticosteroid,high,no,expert-opinion,tên hoạt chất thuốc; phân nhóm: đội,no
+fluocinonide,,corticosteroid,high,no,expert-opinion,tên hoạt chất thuốc; phân nhóm: đội,no
+clobetasone butyrate,clobetasone,corticosteroid,high,no,expert-opinion,tên hoạt chất thuốc; phân nhóm: đội,no
+mercurous chloride,calomel,banned_mercury,high,no,expert-opinion,tên hoạt chất; cần đối chiếu quy định ASEAN,no

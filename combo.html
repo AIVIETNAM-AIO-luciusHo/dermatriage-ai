@@ -23,7 +23,7 @@
 <script>
 const f = document.getElementById('f'), out = document.getElementById('out');
 const LABEL = { NEN: 'NÊN', KHONG_NEN: 'KHÔNG NÊN', TRUNG: 'TRÙNG' };
-const EV = { 'aad-rosacea-guidance': 'Theo hướng dẫn AAD cho da trứng cá đỏ', 'expert-opinion': 'Ý kiến chuyên gia, chưa được duyệt', inference: 'Suy luận, chưa được duyệt' };
+const EV = { 'asean-annex-ii': 'Theo danh mục chất cấm trong mỹ phẩm của ASEAN (Annex II)', 'aad-rosacea-guidance': 'Theo hướng dẫn AAD cho da trứng cá đỏ', 'expert-opinion': 'Ý kiến chuyên gia, chưa được duyệt', inference: 'Suy luận, chưa được duyệt' };
 const el = (t, cls, txt) => Object.assign(document.createElement(t), { className: cls || '', textContent: txt || '' });
 function addProduct() {
   const n = f.querySelectorAll('textarea').length + 1; if (n > 6) return;
